@@ -1,0 +1,5 @@
+flowchart LR
+  A[Commit] --> B{Tests pass?}
+  B -->|yes| C[(Registry)]
+  B -->|no| D[Fix & retry]
+  D --> A

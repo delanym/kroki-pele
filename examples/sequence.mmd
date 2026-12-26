@@ -1,0 +1,9 @@
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant K as Kroki
+  participant P as Pele
+  C->>K: GET /pele/svg/...
+  K->>P: POST /pele/svg
+  P-->>K: SVG
+  K-->>C: SVG

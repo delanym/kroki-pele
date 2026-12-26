@@ -1,0 +1,6 @@
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Rendering: request
+  Rendering --> Idle: done
+  Rendering --> Failed: timeout
+  Failed --> [*]

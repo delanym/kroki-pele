@@ -1,0 +1,22 @@
+{
+  "name": "kroki-pele",
+  "version": "1.13.0",
+  "description": "Kroki companion container that renders Mermaid diagrams with Pele, without a browser.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/delanym/kroki-pele.git"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "pele": "1.13.0"
+  }
+}

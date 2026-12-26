@@ -1,0 +1,20 @@
+# Kroki with the Pele companion, built from this directory: docker compose up --build
+services:
+  kroki:
+    image: yuzutech/kroki:0.38.0
+    ports:
+      - 8000:8000
+    environment:
+      KROKI_SAFE_MODE: safe
+      KROKI_ENABLE_COMPANION_DISCOVERY: true
+      KROKI_COMPANION_REGISTRATION_TOKEN: &token s3cr3t
+  pele:
+    build: .
+    image: ghcr.io/delanym/kroki-pele
+    environment:
+      KROKI_COMPANION_REGISTRATION_TOKEN: *token
+    depends_on:
+      - kroki
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
